@@ -30,11 +30,11 @@ export default function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4"
+      className="fixed inset-0 z-40 flex items-center justify-center bg-black/50 p-4"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div ref={boxRef} role="dialog" aria-modal="true" aria-labelledby={titleId} className="card w-full max-w-lg">
-        <h2 id={titleId} className="mb-4 text-lg font-semibold">
+      <div ref={boxRef} role="dialog" aria-modal="true" aria-labelledby={titleId} className="card w-full max-w-lg p-6 shadow-float">
+        <h2 id={titleId} className="mb-5 text-xl font-semibold tracking-tight">
           {title}
         </h2>
         {children}

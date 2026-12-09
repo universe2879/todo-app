@@ -30,7 +30,7 @@ export default function WeekOverview({
   return (
     <div className="card mb-4 space-y-3" data-testid="week-overview">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="text-lg font-semibold">
+        <h2 className="text-xl font-semibold tracking-tight">
           {isThisWeek ? '이번 주' : '주'} 할 일
         </h2>
         <button type="button" className="btn-secondary" aria-label="이전 주" onClick={() => onMove(addDays(weekStart, -7))}>
@@ -50,7 +50,7 @@ export default function WeekOverview({
       </div>
 
       <ProgressBar value={calcProgress(done, total)} label="이번 주 전체 진행률" />
-      <div className="text-sm text-slate-500" data-testid="overview-counts">
+      <div className="text-sm text-muted" data-testid="overview-counts">
         {total === 0 ? '이 주에는 할 일이 없습니다' : `완료 ${done} / 전체 ${total}`}
       </div>
 
@@ -61,16 +61,16 @@ export default function WeekOverview({
             const dayTasks = tasks.filter((t) => t.date === day);
             if (dayTasks.length === 0) return null;
             return (
-              <li key={day} className="rounded border border-slate-200 p-2" data-testid="overview-day">
-                <div className="mb-1 text-xs font-semibold text-slate-500">
+              <li key={day} className="rounded-sm border border-hairline p-3" data-testid="overview-day">
+                <div className="mb-1 text-xs font-semibold text-muted">
                   {shortLabel(day)}({name})
                 </div>
                 <ul className="space-y-1">
                   {dayTasks.map((t) => (
                     <li key={t.id} className="flex flex-wrap items-center gap-1 text-sm" data-testid="overview-task">
-                      <span className={`rounded px-1.5 py-0.5 text-xs font-semibold ${STATUS_STYLE[t.status]}`}>{t.status}</span>
+                      <span className={`pill ${STATUS_STYLE[t.status]}`}>{t.status}</span>
                       <span className={titleClass(t.status)}>{t.title}</span>
-                      {t.weeklyPlanTitle && <span className="text-xs text-slate-500">· {t.weeklyPlanTitle}</span>}
+                      {t.weeklyPlanTitle && <span className="text-xs text-muted">· {t.weeklyPlanTitle}</span>}
                     </li>
                   ))}
                 </ul>

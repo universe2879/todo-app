@@ -25,22 +25,22 @@ export default function TaskCard({ task, today, pending }: { task: TaskDto; toda
       data-task-id={task.id}
       aria-label={task.title}
       aria-busy={pending}
-      className={`cursor-grab touch-none rounded-md border bg-white p-3 shadow-sm select-none active:cursor-grabbing ${
-        isDragging ? 'z-10 opacity-80 shadow-lg ring-2 ring-blue-400' : 'border-slate-200'
+      className={`cursor-grab touch-none rounded-md border bg-canvas p-4 transition-shadow select-none hover:shadow-float active:cursor-grabbing ${
+        isDragging ? 'z-10 border-ink opacity-90 shadow-float' : 'border-hairline'
       } ${pending ? 'opacity-60' : ''}`}
     >
       <div className="flex items-start justify-between gap-2">
-        <span className={`font-medium ${titleClass(task.status)}`} data-testid="card-title">
+        <span className={`font-semibold ${titleClass(task.status)}`} data-testid="card-title">
           {task.title}
         </span>
         {overdue && (
-          <span className="shrink-0 rounded bg-red-100 px-1.5 py-0.5 text-xs font-semibold text-red-700" data-testid="overdue-badge">
+          <span className="pill shrink-0 bg-primary text-on-primary" data-testid="overdue-badge">
             밀림
           </span>
         )}
       </div>
-      <div className="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-slate-500">
-        <span className={`rounded px-1.5 text-xs font-semibold ${PRIORITY_STYLE[task.priority]}`}>{PRIORITY_LABEL[task.priority]}</span>
+      <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
+        <span className={`pill ${PRIORITY_STYLE[task.priority]}`}>{PRIORITY_LABEL[task.priority]}</span>
         <span>{shortLabel(task.date)}</span>
         {task.weeklyPlanTitle && <span data-testid="card-plan">· {task.weeklyPlanTitle}</span>}
       </div>

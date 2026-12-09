@@ -99,7 +99,7 @@ export default function WeeklyView() {
   return (
     <section aria-labelledby="weekly-heading" data-testid="weekly-page">
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <h1 id="weekly-heading" className="text-2xl font-bold">
+        <h1 id="weekly-heading" className="text-[28px] leading-tight font-bold tracking-tight">
           주간 계획
         </h1>
         <button type="button" className="btn-primary ml-auto" onClick={() => setCreatingPlan(true)}>
@@ -118,9 +118,9 @@ export default function WeeklyView() {
       )}
 
       {weekPlans === null ? (
-        <p className="text-sm text-slate-500">불러오는 중…</p>
+        <p className="text-sm text-muted">불러오는 중…</p>
       ) : weekPlans.length === 0 ? (
-        <p className="card text-sm text-slate-500">
+        <p className="card text-sm text-muted">
           이 주에는 아직 주간 계획이 없습니다. &quot;+ 주간 계획 추가&quot;로 계획을 만들어 보세요.
         </p>
       ) : (
@@ -129,8 +129,8 @@ export default function WeeklyView() {
             <li key={p.id} className="card space-y-2" data-testid="plan-item">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <div className="font-semibold">{p.title}</div>
-                  <div className="text-sm text-slate-500">
+                  <div className="text-base font-semibold">{p.title}</div>
+                  <div className="text-sm text-muted">
                     {weekLabel(p.weekStart, p.weekEnd)}
                     <span className="mx-2">·</span>
                     {p.yearGoal ? (
@@ -138,7 +138,7 @@ export default function WeeklyView() {
                         목표: {p.yearGoal.year} {p.yearGoal.title}
                       </span>
                     ) : (
-                      <span className="text-slate-400">연결된 1년 목표 없음</span>
+                      <span className="text-muted-soft">연결된 1년 목표 없음</span>
                     )}
                   </div>
                 </div>
@@ -160,7 +160,7 @@ export default function WeeklyView() {
                 </div>
               </div>
               <ProgressBar value={p.progress} label={`${p.title} 진행률`} />
-              <div className="text-sm text-slate-500" data-testid="plan-counts">
+              <div className="text-sm text-muted" data-testid="plan-counts">
                 {p.totalCount === 0 ? '연결된 할 일이 없습니다' : `완료 ${p.doneCount} / 전체 ${p.totalCount}`}
               </div>
               <PlanTasks
@@ -205,7 +205,7 @@ export default function WeeklyView() {
             taskDialog.choose &&
             editingTask &&
             planTasksOf(taskPlan.id).length > 1 && (
-              <label className="mb-3 flex flex-col gap-1 border-b border-slate-100 pb-3 text-sm">
+              <label className="mb-3 flex flex-col gap-1 border-b border-hairline-soft pb-3 text-sm">
                 수정할 할 일
                 <select
                   className="input"
@@ -295,7 +295,7 @@ function PlanDialog({
           </label>
           <div className="flex flex-col gap-1 text-sm">
             <span>기간</span>
-            <span className="py-1.5 text-slate-600" data-testid="week-range">
+            <span className="py-1.5 text-body" data-testid="week-range">
               {week ? weekLabel(week.weekStart, week.weekEnd) : '-'}
             </span>
           </div>
@@ -341,17 +341,17 @@ function PlanTasks({
   const linked = tasks.filter((t) => t.weeklyPlanId === plan.id);
 
   return (
-    <div className="space-y-2 border-t border-slate-100 pt-2" data-testid="plan-tasks">
+    <div className="space-y-2 border-t border-hairline-soft pt-2" data-testid="plan-tasks">
       {linked.length > 0 && (
-        <ul className="divide-y divide-slate-100" aria-label={`${plan.title} 할 일`}>
+        <ul className="divide-y divide-hairline-soft" aria-label={`${plan.title} 할 일`}>
           {linked.map((t) => (
             <li key={t.id} className="flex items-center justify-between gap-2 py-1.5 text-sm" data-testid="plan-task">
               <span className="flex min-w-0 flex-wrap items-center gap-2">
-                <span className={`rounded px-1.5 py-0.5 text-xs font-semibold ${STATUS_STYLE[t.status]}`}>{t.status}</span>
-                <span className={`rounded px-1.5 py-0.5 text-xs font-semibold ${PRIORITY_STYLE[t.priority]}`}>
+                <span className={`pill ${STATUS_STYLE[t.status]}`}>{t.status}</span>
+                <span className={`pill ${PRIORITY_STYLE[t.priority]}`}>
                   {PRIORITY_LABEL[t.priority]}
                 </span>
-                <span className="text-slate-500">{shortLabel(t.date)}</span>
+                <span className="text-muted">{shortLabel(t.date)}</span>
                 <span className={titleClass(t.status)}>{t.title}</span>
               </span>
               <span className="flex shrink-0 gap-1">

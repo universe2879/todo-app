@@ -51,9 +51,9 @@ function ConfirmDialog({
   }, [onClose]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div role="alertdialog" aria-modal="true" aria-labelledby={titleId} className="card w-full max-w-sm">
-        <p id={titleId} className="mb-4 whitespace-pre-line text-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+      <div role="alertdialog" aria-modal="true" aria-labelledby={titleId} className="card w-full max-w-sm p-6 shadow-float">
+        <p id={titleId} className="mb-6 whitespace-pre-line text-base text-ink">
           {message}
         </p>
         <div className="flex justify-end gap-2">
@@ -72,10 +72,10 @@ function ConfirmDialog({
 export function ErrorBanner({ message, onClose }: { message: string | null; onClose?: () => void }) {
   if (!message) return null;
   return (
-    <div role="alert" className="mb-4 flex items-start justify-between gap-3 rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
+    <div role="alert" className="mb-4 flex items-start justify-between gap-3 rounded-sm border border-hairline bg-surface-soft px-4 py-3 text-sm text-error">
       <span>{message}</span>
       {onClose && (
-        <button type="button" className="text-red-500 hover:text-red-700" onClick={onClose} aria-label="닫기">
+        <button type="button" className="text-error hover:text-error-hover" onClick={onClose} aria-label="닫기">
           ×
         </button>
       )}

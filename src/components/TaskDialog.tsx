@@ -154,7 +154,7 @@ export default function TaskDialog({
               <option key={p.id} value={p.title} />
             ))}
           </datalist>
-          <span className="text-xs text-slate-500" data-testid="plan-hint">
+          <span className="text-xs text-muted" data-testid="plan-hint">
             {date &&
               (isNewPlan
                 ? `${shortLabel(weekOf(date).weekStart)}~${shortLabel(weekOf(date).weekEnd)} 주에 "${weeklyPlanTitle.trim()}" 주간 목표가 새로 만들어집니다`

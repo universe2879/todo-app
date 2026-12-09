@@ -1,35 +1,75 @@
 @import "tailwindcss";
 
-body {
-  font-family:
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    'Apple SD Gothic Neo',
-    'Malgun Gothic',
+/*
+ * 디자인 토큰: 흰 캔버스 + 짙은 잉크 글자 + 단 하나의 포인트 색(primary).
+ * 포인트 색은 주요 버튼·진행률·밀림 표시에만 아껴 쓴다.
+ */
+@theme {
+  --color-primary: #ff385c;
+  --color-primary-active: #e00b41;
+  --color-primary-disabled: #ffd1da;
+  --color-on-primary: #ffffff;
+
+  --color-canvas: #ffffff;
+  --color-surface-soft: #f7f7f7;
+  --color-surface-strong: #f2f2f2;
+
+  --color-hairline: #dddddd;
+  --color-hairline-soft: #ebebeb;
+  --color-border-strong: #c1c1c1;
+
+  --color-ink: #222222;
+  --color-body: #3f3f3f;
+  --color-muted: #6a6a6a;
+  --color-muted-soft: #929292;
+
+  --color-error: #c13515;
+  --color-error-hover: #b32505;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-xl: 32px;
+
+  /* 시스템의 유일한 그림자 단계 */
+  --shadow-float: rgba(0, 0, 0, 0.02) 0 0 0 1px, rgba(0, 0, 0, 0.04) 0 2px 6px 0, rgba(0, 0, 0, 0.1) 0 4px 8px 0;
+
+  /* Inter(라틴) → 한글은 시스템 고딕으로 */
+  --font-sans:
+    var(--font-inter), -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', Roboto, 'Helvetica Neue',
     sans-serif;
 }
 
+body {
+  font-family: var(--font-sans);
+  /* 한글이 단어 중간에서 줄바꿈되지 않게 */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
 @utility input {
-  @apply rounded-md border border-slate-300 bg-white px-2 py-1.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none;
+  @apply rounded-sm border border-hairline bg-canvas px-3 py-2.5 text-base text-ink placeholder:text-muted-soft focus:border-ink focus:shadow-[inset_0_0_0_1px_var(--color-ink)] focus:outline-none;
 }
 
 @utility btn {
-  @apply rounded-md px-3 py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-1 rounded-sm px-4 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed;
 }
 
 @utility btn-primary {
-  @apply btn bg-blue-600 text-white hover:bg-blue-700;
+  @apply btn bg-primary text-on-primary active:bg-primary-active disabled:bg-primary-disabled;
 }
 
 @utility btn-secondary {
-  @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-100;
+  @apply btn border border-ink bg-canvas text-ink hover:bg-surface-soft disabled:border-border-strong disabled:text-muted-soft;
 }
 
 @utility btn-danger {
-  @apply btn text-red-600 hover:bg-red-50;
+  @apply btn text-error underline-offset-2 hover:text-error-hover hover:underline;
 }
 
 @utility card {
-  @apply rounded-lg border border-slate-200 bg-white p-4 shadow-sm;
+  @apply rounded-md border border-hairline bg-canvas p-5;
+}
+
+@utility pill {
+  @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
 }

@@ -16,9 +16,9 @@ export default function Nav() {
   const pathname = usePathname();
   const loginPage = pathname === '/login';
   return (
-    <aside className="border-b border-slate-200 bg-white md:sticky md:top-0 md:h-screen md:w-56 md:shrink-0 md:border-r md:border-b-0">
+    <aside className="border-b border-hairline bg-canvas md:sticky md:top-0 md:h-screen md:w-56 md:shrink-0 md:border-r md:border-b-0">
       <nav aria-label="주 메뉴" className="flex items-center gap-1 px-4 py-3 md:h-full md:flex-col md:items-stretch md:px-3 md:py-5">
-        <span className="mr-4 font-bold md:mr-0 md:mb-4 md:px-3 md:text-lg">할 일 관리</span>
+        <span className="mr-4 font-bold tracking-tight text-primary md:mr-0 md:mb-6 md:px-3 md:text-xl">할 일 관리</span>
         {!loginPage && LINKS.map((l) => {
           const active = pathname === l.href;
           return (
@@ -26,8 +26,8 @@ export default function Nav() {
               key={l.href}
               href={l.href}
               aria-current={active ? 'page' : undefined}
-              className={`flex items-center gap-2 rounded-md px-3 py-2 text-sm ${
-                active ? 'bg-blue-50 font-semibold text-blue-700' : 'text-slate-600 hover:bg-slate-100'
+              className={`flex items-center gap-2 rounded-sm px-3 py-2.5 text-sm ${
+                active ? 'bg-surface-strong font-semibold text-ink' : 'font-medium text-muted hover:bg-surface-soft hover:text-ink'
               }`}
             >
               <span aria-hidden className="hidden w-4 text-center md:inline">

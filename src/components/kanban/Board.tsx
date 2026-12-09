@@ -76,7 +76,7 @@ export default function Board() {
     }
   }
 
-  if (!weekStart) return <p className="text-sm text-slate-500">불러오는 중…</p>;
+  if (!weekStart) return <p className="text-sm text-muted">불러오는 중…</p>;
   const weekEnd = addDays(weekStart, 6);
   const isThisWeek = today !== null && weekOf(today).weekStart === weekStart;
   const tasks = data && data.weekStart === weekStart ? [...data.tasks].sort(byDateThenCreated) : null;
@@ -89,46 +89,46 @@ export default function Board() {
   return (
     <section aria-labelledby="board-heading" data-testid="board-page">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <h1 id="board-heading" className="text-2xl font-bold">
+        <h1 id="board-heading" className="text-[28px] leading-tight font-bold tracking-tight">
           대시보드
         </h1>
         {today && (
-          <time dateTime={today} className="text-lg font-semibold text-slate-600" data-testid="today-label">
+          <time dateTime={today} className="text-base font-medium text-muted" data-testid="today-label">
             {longLabel(today)}
           </time>
         )}
       </div>
 
-      <div className="mb-6 grid gap-3 sm:grid-cols-3" data-testid="dashboard-summary">
+      <div className="mb-12 grid gap-4 sm:grid-cols-3" data-testid="dashboard-summary">
         <div className="card">
-          <div className="text-sm text-slate-500">{isThisWeek ? '이번 주' : `${shortLabel(weekStart)} 주`} 진행률</div>
-          <div className="mt-1 text-2xl font-bold tabular-nums" data-testid="summary-week">
+          <div className="text-sm text-muted">{isThisWeek ? '이번 주' : `${shortLabel(weekStart)} 주`} 진행률</div>
+          <div className="mt-1 text-[28px] leading-tight font-bold tracking-tight tabular-nums" data-testid="summary-week">
             {calcProgress(done, tasks?.length ?? 0)}%
           </div>
-          <div className="text-xs text-slate-500">
+          <div className="text-xs text-muted">
             완료 {done} / 전체 {tasks?.length ?? 0}
           </div>
         </div>
-        <Link href="/daily" className="card block hover:border-blue-300">
-          <div className="text-sm text-slate-500">오늘 할 일</div>
-          <div className="mt-1 text-2xl font-bold tabular-nums" data-testid="summary-today">
+        <Link href="/daily" className="card block transition-shadow hover:shadow-float">
+          <div className="text-sm text-muted">오늘 할 일</div>
+          <div className="mt-1 text-[28px] leading-tight font-bold tracking-tight tabular-nums" data-testid="summary-today">
             {todayTasks ? `${todayTasks.filter((t) => t.status === 'done').length} / ${todayTasks.length}` : '-'}
           </div>
-          <div className="text-xs text-slate-500">{todayTasks ? '완료 / 전체' : '이번 주를 보면 표시됩니다'}</div>
+          <div className="text-xs text-muted">{todayTasks ? '완료 / 전체' : '이번 주를 보면 표시됩니다'}</div>
         </Link>
-        <Link href="/goals" className="card block hover:border-blue-300">
-          <div className="text-sm text-slate-500">{year} 1년 목표</div>
-          <div className="mt-1 text-2xl font-bold tabular-nums" data-testid="summary-goals">
+        <Link href="/goals" className="card block transition-shadow hover:shadow-float">
+          <div className="text-sm text-muted">{year} 1년 목표</div>
+          <div className="mt-1 text-[28px] leading-tight font-bold tracking-tight tabular-nums" data-testid="summary-goals">
             {yearGoals ? `${yearGoals.length}개` : '-'}
           </div>
-          <div className="truncate text-xs text-slate-500">
+          <div className="truncate text-xs text-muted">
             {yearGoals?.length ? yearGoals.map((g) => g.title).join(', ') : '아직 목표가 없습니다'}
           </div>
         </Link>
       </div>
 
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <h2 className="text-lg font-semibold">칸반 보드</h2>
+        <h2 className="text-xl font-semibold tracking-tight">칸반 보드</h2>
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -156,13 +156,13 @@ export default function Board() {
           )}
         </div>
       </div>
-      <p className="mb-3 text-sm text-slate-500">
+      <p className="mb-3 text-sm text-muted">
         이 주(월~일)의 할 일만 보여줍니다. 카드를 다른 컬럼으로 끌어 상태를 바꾸세요.
       </p>
       <ErrorBanner message={error ?? loadError} onClose={() => setError(null)} />
 
       {tasks === null ? (
-        <p className="text-sm text-slate-500">불러오는 중…</p>
+        <p className="text-sm text-muted">불러오는 중…</p>
       ) : (
         <DndContext id="kanban-board" sensors={sensors} onDragEnd={onDragEnd}>
           <div className="grid gap-4 md:grid-cols-3">

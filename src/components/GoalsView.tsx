@@ -49,7 +49,7 @@ export default function GoalsView() {
 
   return (
     <section aria-labelledby="goals-heading" data-testid="goals-page">
-      <h1 id="goals-heading" className="mb-4 text-2xl font-bold">
+      <h1 id="goals-heading" className="mb-4 text-[28px] leading-tight font-bold tracking-tight">
         1년 목표
       </h1>
       <ErrorBanner message={error ?? loadError} onClose={() => setError(null)} />
@@ -64,13 +64,13 @@ export default function GoalsView() {
       )}
 
       {goals === null ? (
-        <p className="text-sm text-slate-500">불러오는 중…</p>
+        <p className="text-sm text-muted">불러오는 중…</p>
       ) : goals.length === 0 ? (
-        <p className="card text-sm text-slate-500">아직 1년 목표가 없습니다. 위에서 첫 목표를 추가해 보세요.</p>
+        <p className="card text-sm text-muted">아직 1년 목표가 없습니다. 위에서 첫 목표를 추가해 보세요.</p>
       ) : (
         <ul className="space-y-2" aria-label="1년 목표 목록">
           {goals.map((g) => (
-            <li key={g.id} className="card" data-testid="goal-item">
+            <li key={g.id} className="card transition-shadow hover:shadow-float" data-testid="goal-item">
               {editingId === g.id ? (
                 <GoalForm
                   initial={{ title: g.title, year: g.year }}
@@ -81,8 +81,8 @@ export default function GoalsView() {
               ) : (
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <span className="mr-2 rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold">{g.year}</span>
-                    <span className="font-medium">{g.title}</span>
+                    <span className="pill mr-2 bg-surface-strong text-ink">{g.year}</span>
+                    <span className="text-base font-semibold">{g.title}</span>
                   </div>
                   <div className="flex gap-1">
                     <button type="button" className="btn-secondary" onClick={() => setEditingId(g.id)}>
